@@ -1,0 +1,61 @@
+/* Tokens de design: toda cor, espaçamento e raio da interface sai daqui. */
+:root {
+  color-scheme: light dark;
+
+  --fonte-texto: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --fonte-mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+
+  --fundo: #f4f3ee;
+  --superficie: #ffffff;
+  --superficie-2: #eceae3;
+  --borda: #dbd8ce;
+  --borda-forte: #b9b5a8;
+  --texto: #18211d;
+  --texto-suave: #58635d;
+
+  /* Verde = solução ótima / ação principal. Âmbar = heurística gulosa. */
+  --otima: #0d6b53;
+  --otima-suave: #dcefe8;
+  --sobre-otima: #ffffff;
+  --gulosa: #a9590a;
+  --gulosa-suave: #f8ead6;
+  --perigo: #b3261e;
+  --perigo-suave: #fbe4e2;
+
+  --raio-p: 6px;
+  --raio-m: 10px;
+  --raio-g: 14px;
+
+  --e-1: 4px;
+  --e-2: 8px;
+  --e-3: 12px;
+  --e-4: 16px;
+  --e-5: 24px;
+  --e-6: 32px;
+  --e-7: 48px;
+
+  --sombra: 0 1px 2px rgb(24 33 29 / 6%), 0 4px 16px rgb(24 33 29 / 5%);
+  --foco: 0 0 0 3px color-mix(in srgb, var(--otima) 35%, transparent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fundo: #0f1412;
+    --superficie: #171d1a;
+    --superficie-2: #1f2723;
+    --borda: #2b3531;
+    --borda-forte: #44514b;
+    --texto: #e7ece9;
+    --texto-suave: #9aa59f;
+
+    --otima: #4fc3a1;
+    --otima-suave: #14322a;
+    --sobre-otima: #06231b;
+    --gulosa: #e5a04a;
+    --gulosa-suave: #3a2a12;
+    --perigo: #f0867f;
+    --perigo-suave: #3b1a18;
+
+    --sombra: 0 1px 2px rgb(0 0 0 / 30%), 0 4px 16px rgb(0 0 0 / 25%);
+  }
+}

@@ -1,0 +1,44 @@
+.grupo {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-2);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.legenda {
+  padding: 0;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}
+.opcao {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--e-3);
+  padding: var(--e-3);
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+  cursor: pointer;
+}
+.opcao:hover {
+  border-color: var(--borda-forte);
+}
+.opcao input {
+  margin: 3px 0 0;
+  accent-color: var(--otima);
+}
+.selecionada {
+  border-color: var(--otima);
+  background: var(--otima-suave);
+}
+.titulo {
+  display: block;
+  font-weight: 500;
+}
+.resumo {
+  display: block;
+  font-size: 12.5px;
+  color: var(--texto-suave);
+}

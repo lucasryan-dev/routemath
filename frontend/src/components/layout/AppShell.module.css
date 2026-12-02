@@ -1,0 +1,162 @@
+.casca {
+  display: grid;
+  grid-template-columns: 232px minmax(0, 1fr);
+  min-height: 100dvh;
+}
+
+.lateral {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  padding: var(--e-5) var(--e-4);
+  background: var(--superficie);
+  border-right: 1px solid var(--borda);
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: 0 var(--e-2);
+  color: inherit;
+  text-decoration: none;
+}
+.marca svg {
+  flex: none;
+}
+.marcaNome {
+  font-weight: 600;
+  font-size: 17px;
+  letter-spacing: -0.01em;
+}
+.marcaSub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--texto-suave);
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.grupo {
+  margin: var(--e-4) var(--e-2) var(--e-1);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--texto-suave);
+}
+.grupo:first-child {
+  margin-top: 0;
+}
+.link {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: 7px var(--e-2);
+  border-radius: var(--raio-p);
+  color: var(--texto);
+  text-decoration: none;
+  font-weight: 500;
+}
+.link:hover {
+  background: var(--superficie-2);
+}
+.link[aria-current='page'] {
+  background: var(--otima-suave);
+  color: var(--otima);
+}
+.passo {
+  display: grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  flex: none;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  opacity: 0.75;
+}
+.ponto {
+  width: 20px;
+  flex: none;
+  text-align: center;
+  opacity: 0.55;
+}
+
+.rodape {
+  margin-top: auto;
+  padding: 0 var(--e-2);
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+.conexao {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+.luz {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--borda-forte);
+}
+.luzOk {
+  background: var(--otima);
+}
+.luzErro {
+  background: var(--perigo);
+}
+
+.conteudo {
+  min-width: 0;
+  padding: var(--e-6) var(--e-6) var(--e-7);
+}
+.miolo {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  .casca {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lateral {
+    position: static;
+    height: auto;
+    gap: var(--e-3);
+    padding: var(--e-3) var(--e-4);
+    border-right: 0;
+    border-bottom: 1px solid var(--borda);
+  }
+  .nav {
+    flex-direction: row;
+    overflow-x: auto;
+    gap: var(--e-1);
+    margin: 0 calc(-1 * var(--e-4));
+    padding: 0 var(--e-4);
+    scrollbar-width: none;
+  }
+  .grupo,
+  .rodape {
+    display: none;
+  }
+  .link {
+    white-space: nowrap;
+    padding: 6px var(--e-3);
+  }
+  .passo,
+  .ponto {
+    display: none;
+  }
+  .conteudo {
+    padding: var(--e-5) var(--e-4) var(--e-7);
+  }
+}

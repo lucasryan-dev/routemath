@@ -1,0 +1,88 @@
+/* Grades e tabelas compartilhadas pelas páginas. */
+.duasColunas {
+  display: grid;
+  grid-template-columns: minmax(0, 360px) minmax(0, 1fr);
+  gap: var(--e-5);
+  align-items: start;
+}
+.pilha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+  min-width: 0;
+}
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+}
+.linha {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-3);
+}
+.acoes {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  flex-wrap: wrap;
+}
+.caixa {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+  font-size: 14px;
+  cursor: pointer;
+}
+.caixa input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--otima);
+}
+
+.rolagem {
+  overflow-x: auto;
+}
+.tabela {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+.tabela th,
+.tabela td {
+  padding: 10px var(--e-5);
+  text-align: left;
+  border-bottom: 1px solid var(--borda);
+  white-space: nowrap;
+}
+.tabela thead th {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--texto-suave);
+  background: var(--superficie-2);
+}
+.tabela tbody tr:last-child td {
+  border-bottom: 0;
+}
+.tabela .direita {
+  text-align: right;
+}
+.suave {
+  color: var(--texto-suave);
+}
+/* Botões Editar / Excluir dentro de uma linha de tabela. */
+.acoesLinha {
+  display: inline-flex;
+  gap: var(--e-2);
+  justify-content: flex-end;
+}
+.tabela tbody tr[aria-current] td {
+  background: var(--otima-suave);
+}
+
+@media (max-width: 980px) {
+  .duasColunas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
