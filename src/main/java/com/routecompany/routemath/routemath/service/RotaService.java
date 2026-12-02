@@ -89,6 +89,19 @@ public class RotaService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Rota " + id + " não encontrada."));
     }
 
+    /** EXCLUIR: apaga um cálculo do histórico. */
+    public void removerDoHistorico(Long id) {
+        if (!rotaRepository.existsById(id)) {
+            throw new RecursoNaoEncontradoException("Rota " + id + " não encontrada.");
+        }
+        rotaRepository.deleteById(id);
+    }
+
+    /** EXCLUIR: apaga o histórico inteiro. */
+    public void limparHistorico() {
+        rotaRepository.deleteAll();
+    }
+
     // ---------- auxiliares ----------
 
     private MatrizDistancias criarMatriz(double[][] dados, int deposito) {
