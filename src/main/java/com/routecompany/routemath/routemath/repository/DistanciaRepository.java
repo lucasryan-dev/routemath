@@ -13,4 +13,7 @@ public interface DistanciaRepository extends JpaRepository<Distancia, Long> {
 
     /** Todas as distâncias cadastradas entre os locais informados. */
     List<Distancia> findByOrigem_IdInAndDestino_IdIn(Collection<Long> origemIds, Collection<Long> destinoIds);
+
+    /** Apaga todas as distâncias que saem de ou chegam a um local. */
+    void deleteByOrigem_IdOrDestino_Id(Long origemId, Long destinoId);
 }

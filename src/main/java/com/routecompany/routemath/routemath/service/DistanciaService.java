@@ -1,5 +1,6 @@
 package com.routecompany.routemath.routemath.service;
 
+import com.routecompany.routemath.routemath.dto.AtualizarDistanciaRequest;
 import com.routecompany.routemath.routemath.dto.DistanciaRequest;
 import com.routecompany.routemath.routemath.dto.DistanciaResponse;
 import com.routecompany.routemath.routemath.exception.RecursoNaoEncontradoException;
@@ -12,6 +13,7 @@ import org.springframework.transaction.annotation.Transactional;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 
 @Service
 public class DistanciaService {
@@ -36,8 +38,7 @@ public class DistanciaService {
         List<DistanciaResponse> resultado = new ArrayList<>();
         resultado.add(paraResponse(salvarOuAtualizar(origem, destino, request.distanciaKm())));
 
-        boolean bidirecional = request.bidirecional() == null || request.bidirecional();
-        if (bidirecional) {
+        if (request.bidirecional() == null || request.bidirecional()) {
             resultado.add(paraResponse(salvarOuAtualizar(destino, origem, request.distanciaKm())));
         }
         return resultado;
@@ -45,6 +46,38 @@ public class DistanciaService {
 
     public List<DistanciaResponse> listar() {
         return distanciaRepository.findAll().stream().map(this::paraResponse).toList();
+    }
+
+    /** EDITAR: troca os km de um trecho e, por padrão, do sentido contrário também. */
+    @Transactional
+    public List<DistanciaResponse> atualizar(Long id, AtualizarDistanciaRequest request) {
+        Distancia distancia = buscarDistancia(id);
+        distancia.setDistanciaKm(request.distanciaKm());
+
+        List<DistanciaResponse> resultado = new ArrayList<>();
+        resultado.add(paraResponse(distanciaRepository.save(distancia)));
+
+        if (request.bidirecional() == null || request.bidirecional()) {
+            sentidoContrario(distancia).ifPresent(volta -> {
+                volta.setDistanciaKm(request.distanciaKm());
+                resultado.add(paraResponse(distanciaRepository.save(volta)));
+            });
+        }
+        return resultado;
+    }
+
+    /** EXCLUIR: apaga um trecho e, por padrão, o sentido contrário também. */
+    @Transactional
+    public void remover(Long id, boolean bidirecional) {
+        Distancia distancia = buscarDistancia(id);
+        if (bidirecional) {
+            sentidoContrario(distancia).ifPresent(distanciaRepository::delete);
+        }
+        distanciaRepository.delete(distancia);
+    }
+
+    private Optional<Distancia> sentidoContrario(Distancia d) {
+        return distanciaRepository.findByOrigem_IdAndDestino_Id(d.getDestino().getId(), d.getOrigem().getId());
     }
 
     private Distancia salvarOuAtualizar(LocalEntrega origem, LocalEntrega destino, Double km) {
@@ -55,6 +88,11 @@ public class DistanciaService {
         distancia.setDestino(destino);
         distancia.setDistanciaKm(km);
         return distanciaRepository.save(distancia);
+    }
+
+    private Distancia buscarDistancia(Long id) {
+        return distanciaRepository.findById(id)
+                .orElseThrow(() -> new RecursoNaoEncontradoException("Distância " + id + " não encontrada."));
     }
 
     private LocalEntrega buscarLocal(Long id) {

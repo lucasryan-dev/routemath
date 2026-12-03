@@ -1,0 +1,61 @@
+.clientes {
+  display: flex;
+  flex-direction: column;
+  max-height: 300px;
+  overflow-y: auto;
+  border: 1px solid var(--borda);
+  border-radius: var(--raio-m);
+}
+.cliente {
+  display: flex;
+  align-items: center;
+  gap: var(--e-3);
+  padding: 9px var(--e-3);
+  cursor: pointer;
+}
+.cliente + .cliente {
+  border-top: 1px solid var(--borda);
+}
+.cliente:hover {
+  background: var(--superficie-2);
+}
+.cliente input {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--otima);
+}
+.clienteNome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.topoClientes {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--e-2);
+  margin-bottom: 6px;
+}
+.rotulo {
+  font-size: 13px;
+  font-weight: 500;
+}
+.contagem {
+  font-size: 12.5px;
+  color: var(--texto-suave);
+}
+.listaFaltando {
+  margin: var(--e-2) 0;
+  padding-left: 18px;
+}
+.lateral {
+  position: sticky;
+  top: var(--e-5);
+}
+@media (max-width: 980px) {
+  .lateral {
+    position: static;
+  }
+}

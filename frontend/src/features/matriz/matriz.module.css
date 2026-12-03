@@ -1,0 +1,60 @@
+.editor {
+  border-collapse: separate;
+  border-spacing: 3px;
+  margin: -3px;
+}
+.editor th {
+  min-width: 28px;
+  font-family: var(--fonte-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--texto-suave);
+  text-align: center;
+}
+.editor th.deposito {
+  color: var(--otima);
+}
+.celula {
+  width: 46px;
+  height: 34px;
+  padding: 0 5px;
+  font-size: 13px;
+  text-align: right;
+  background: var(--superficie);
+  border: 1px solid var(--borda-forte);
+  border-radius: var(--raio-p);
+}
+.celula:focus-visible {
+  border-color: var(--otima);
+}
+.celula:disabled {
+  background: var(--superficie-2);
+  border-color: var(--borda);
+  color: var(--texto-suave);
+  text-align: center;
+}
+.invalida {
+  border-color: var(--perigo);
+  background: var(--perigo-suave);
+}
+.controles {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--e-3);
+}
+.passador {
+  display: flex;
+  align-items: center;
+  gap: var(--e-2);
+}
+.passador output {
+  min-width: 2ch;
+  text-align: center;
+  font-size: 16px;
+}
+.rotulo {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 500;
+}

@@ -1,0 +1,226 @@
+/* Cor do algoritmo: verde para a ótima, âmbar para a gulosa. */
+.tomOtima {
+  --tom: var(--otima);
+  --tom-suave: var(--otima-suave);
+}
+.tomGulosa {
+  --tom: var(--gulosa);
+  --tom-suave: var(--gulosa-suave);
+}
+
+/* ---- Resultado de uma rota ---- */
+.resultado {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-4);
+  min-width: 0;
+  padding: var(--e-5);
+  background: var(--superficie);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--tom);
+  border-radius: var(--raio-g);
+  box-shadow: var(--sombra);
+}
+.resultadoTopo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--e-3);
+  flex-wrap: wrap;
+}
+.algoritmo {
+  font-size: 16px;
+}
+.complexidade {
+  font-size: 12.5px;
+  color: var(--texto-suave);
+}
+.metricas {
+  display: flex;
+  gap: var(--e-6);
+  flex-wrap: wrap;
+}
+.metricaRotulo {
+  font-size: 12px;
+  color: var(--texto-suave);
+}
+.metricaValor {
+  font-size: 28px;
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.metricaValorMenor {
+  font-size: 18px;
+  line-height: 1.75;
+}
+.metricaDestaque {
+  color: var(--tom);
+}
+
+/* ---- Grafo ---- */
+.grafoMoldura {
+  background: var(--superficie-2);
+  border-radius: var(--raio-m);
+  overflow: hidden;
+}
+.grafo {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.aresta {
+  stroke: var(--tom);
+  stroke-width: 2;
+  fill: none;
+}
+.seta {
+  fill: var(--tom);
+}
+.no {
+  fill: var(--superficie);
+  stroke: var(--tom);
+  stroke-width: 2;
+}
+.noDeposito {
+  fill: var(--tom);
+  stroke: var(--tom);
+}
+.noTexto {
+  font-family: var(--fonte-mono);
+  font-size: 11px;
+  font-weight: 500;
+  fill: var(--texto);
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.noTextoDeposito {
+  fill: var(--superficie);
+}
+.noRotulo {
+  font-size: 11.5px;
+  fill: var(--texto);
+  paint-order: stroke;
+  stroke: var(--superficie-2);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.arestaRotulo {
+  font-family: var(--fonte-mono);
+  font-size: 10.5px;
+  fill: var(--texto-suave);
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: var(--superficie-2);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+.grafoLegenda {
+  padding: var(--e-2) var(--e-3);
+  font-size: 12px;
+  color: var(--texto-suave);
+  border-top: 1px solid var(--borda);
+}
+
+/* ---- Sequência de visitas ---- */
+.sequencia {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.parada {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--e-3);
+  padding: 6px 0;
+  position: relative;
+}
+.parada + .parada::before {
+  content: '';
+  position: absolute;
+  left: 12px;
+  top: -9px;
+  height: 18px;
+  border-left: 2px solid var(--tom);
+  opacity: 0.45;
+}
+.ordem {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid var(--tom);
+  font-family: var(--fonte-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  background: var(--superficie);
+  position: relative;
+}
+.ordemDeposito {
+  border-radius: 6px;
+  background: var(--tom);
+  color: var(--superficie);
+}
+.paradaNome {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.paradaTrecho {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+/* ---- Comparação ---- */
+.comparacao {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+}
+.veredito {
+  font-size: 18px;
+  font-weight: 600;
+}
+.vereditoSub {
+  color: var(--texto-suave);
+  margin-top: 2px;
+}
+.barras {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr) max-content;
+  align-items: center;
+  gap: var(--e-2) var(--e-3);
+  font-size: 13.5px;
+}
+.trilho {
+  height: 14px;
+  border-radius: 4px;
+  background: var(--superficie-2);
+}
+.barra {
+  height: 100%;
+  min-width: 4px;
+  border-radius: 4px;
+  background: var(--tom);
+}
+.numeros {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--e-4);
+  padding-top: var(--e-4);
+  border-top: 1px solid var(--borda);
+}
+.duasColunas {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: var(--e-5);
+  align-items: start;
+}
+.pilha {
+  display: flex;
+  flex-direction: column;
+  gap: var(--e-5);
+}

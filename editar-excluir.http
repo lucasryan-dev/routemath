@@ -1,0 +1,35 @@
+### Editar um local (troque o 2 pelo id real)
+PUT http://localhost:8080/api/locais/2
+Content-Type: application/json
+
+{ "nome": "Padaria do João", "tipo": "CLIENTE", "latitude": -23.55, "longitude": -46.63 }
+
+### Excluir um local (apaga também as distâncias dele) - esperado: 204
+DELETE http://localhost:8080/api/locais/2
+
+### Editar uma distância (atualiza os dois sentidos)
+PUT http://localhost:8080/api/distancias/1
+Content-Type: application/json
+
+{ "distanciaKm": 5.5 }
+
+### Editar só um sentido (rua de mão única)
+PUT http://localhost:8080/api/distancias/1
+Content-Type: application/json
+
+{ "distanciaKm": 5.5, "bidirecional": false }
+
+### Excluir uma distância (apaga os dois sentidos) - esperado: 204
+DELETE http://localhost:8080/api/distancias/1
+
+### Excluir só um sentido
+DELETE http://localhost:8080/api/distancias/1?bidirecional=false
+
+### Excluir um cálculo do histórico - esperado: 204
+DELETE http://localhost:8080/api/rotas/1
+
+### Limpar todo o histórico - esperado: 204
+DELETE http://localhost:8080/api/rotas
+
+### Erro esperado (404): local que não existe
+DELETE http://localhost:8080/api/locais/9999
